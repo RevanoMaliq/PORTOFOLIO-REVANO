@@ -8,23 +8,23 @@
 
 export const profile = {
   name: "Revano Maliq Reynanda",
-  shortName: "Reno",
+  shortName: "Revano",
   initials: "RM",
   // Peran yang berganti-ganti di hero
   roles: ["Full-Stack Developer", "UI/UX Designer", "Software Architect", "AI Enthusiast"],
-  headline: "Saya merancang dan membangun produk digital yang cepat, rapi, dan enak dipakai.",
+  headline: "Beyond the code, engineering better solutions.",
   bio: [
-    "Saya developer yang suka menjembatani desain dan engineering. Dari wireframe di Figma sampai API yang di-deploy di server, saya senang memegang produk dari ujung ke ujung.",
-    "Fokus saya ada di arsitektur yang mudah dirawat, antarmuka yang terasa ringan, dan detail kecil yang membuat pengguna betah.",
+    "Saya Revano, profesional di bidang teknologi informasi dengan fokus pada pengembangan aplikasi web, infrastruktur IT, otomasi bisnis, dan integrasi sistem digital. Saya memiliki ketertarikan dalam mengubah permasalahan operasional menjadi solusi teknologi yang efektif, terstruktur, dan berkelanjutan.",
+    "Saya percaya bahwa teknologi yang baik bukan hanya tentang bagaimana sebuah sistem dibangun, tetapi bagaimana sistem tersebut memberikan nilai, meningkatkan produktivitas, dan mempermudah pekerjaan manusia. Saya terus mengeksplorasi perkembangan Artificial Intelligence dan teknologi modern untuk menciptakan solusi yang lebih cerdas dan efisien.",
   ],
-  location: "Indonesia",
+  location: "Indonesia, Surabaya",
   timezone: "Asia/Jakarta",
   timezoneLabel: "WIB",
   email: "revanomaliqreynanda@gmail.com",
   available: true,
   availabilityText: "Terbuka untuk proyek & kerja penuh waktu",
   // Taruh foto di /public/images/profile.jpg lalu isi path-nya. Kosongkan untuk memakai inisial.
-  photo: "",
+  photo: "/image/profile.jpg",
   cv: "", // contoh: "/cv-revano-maliq.pdf"
   siteUrl: "https://revanomaliq.dev",
 }
@@ -43,23 +43,23 @@ export const stats = [
 ]
 
 export const now = {
-  building: "Design system internal berbasis Next.js",
-  learning: "Rust & arsitektur event-driven",
-  listening: "Lo-fi & city pop",
+  building: "Smile IT Center untuk Pusat internal IT di CV Smile Island Digital Printing",
+  learning: "AI AGENT Data Analyst Internal CV Smile Island Digital Printing",
+  listening: "Negoro Angin - Muslih Fvnky",
 }
 
 export const services = [
   {
     title: "Web Development",
-    desc: "Aplikasi web full-stack dengan Next.js, Node.js, dan database relasional. Cepat, aman, SEO-ready.",
+    desc: "Aplikasi web full-stack, aplikasi web yang modern, responsif, aman, dan terintegrasi untuk mendukung kebutuhan bisnis dan operasional.",
   },
   {
-    title: "UI/UX Design",
-    desc: "Riset singkat, wireframe, prototipe interaktif, sampai design system yang konsisten.",
+    title: "Network & Infrastructure",
+    desc: "Perancangan dan pengelolaan jaringan, server, VPN, serta infrastruktur IT yang stabil, aman, dan efisien.",
   },
   {
-    title: "System Architecture",
-    desc: "Merancang struktur aplikasi, API, dan infrastruktur yang siap tumbuh bersama bisnis.",
+    title: "AI Agent & Automation",
+    desc: "Pengembangan dan integrasi AI Agent untuk otomasi alur kerja, optimalisasi proses bisnis, dan peningkatan produktivitas.",
   },
 ]
 
@@ -88,28 +88,44 @@ export const experiences: Experience[] = [
     stack: ["Next.js", "Node.js", "PostgreSQL", "Docker"],
   },
   {
-    company: "Nama Perusahaan",
-    role: "Frontend Developer Intern",
-    period: "2023 — 2024",
-    type: "Hybrid",
-    summary: "Mengembangkan fitur dashboard internal bersama tim produk.",
+    company: "CV Smile Island Digital Printing",
+    role: "Senior IT Support",
+    period: "Sept 2026 - Sekarang",
+    type: "Full Time",
+    summary: "Mengelola infrastruktur IT, jaringan lintas cabang, serta mengembangkan solusi digital untuk mendukung efisiensi operasional perusahaan.",
     points: [
-      "Mengubah desain Figma menjadi komponen React yang reusable.",
-      "Memangkas waktu muat halaman utama sekitar 40%.",
+      "Mengelola jaringan berbasis MikroTik, server, VPN, dan konektivitas pada 2 kantor utama serta 2 subcabang.",
+      "Menangani maintenance dan troubleshooting hardware, software, CCTV, serta perangkat produksi percetakan.",
+      "Mengembangkan Smile IT Center sebagai sistem terpusat untuk administrasi, inventaris, dokumentasi, dan layanan IT.",
+      "Merancang AI Agent untuk otomasi dan analisis data internal perusahaan."
     ],
-    stack: ["React", "TypeScript", "Tailwind CSS"],
+    stack: ["MikroTik", "Networking", "VPN", "Server Program ERP", "Laravel", "MySQL", "AI Agent"],
   },
   {
-    company: "Organisasi Kampus",
-    role: "UI/UX & Web Lead",
-    period: "2022 — 2023",
-    type: "On-site",
-    summary: "Memimpin desain dan pembuatan website resmi organisasi.",
+    company: "UPN Veteran Jawa Timur",
+    role: "Team Leader KKN",
+    period: "2025",
+    type: "Indonesia, Jawa Timur, Surabaya",
+    summary: "Memimpin tim lintas disiplin dalam perencanaan dan pelaksanaan program pengabdian masyarakat.",
     points: [
-      "Menyusun design system sederhana untuk seluruh materi digital.",
-      "Mengkoordinasi 4 anggota tim dari desain sampai rilis.",
+      "Mengkoordinasikan anggota tim, pembagian tanggung jawab, dan timeline program kerja.",
+      "Menjalin komunikasi dengan dosen pembimbing, perangkat desa, dan masyarakat.",
+      "Mengelola perencanaan anggaran serta menyelesaikan kendala operasional selama pelaksanaan program.",
     ],
-    stack: ["Figma", "Laravel", "MySQL"],
+    stack: ["Leadership", "Project Management", "Communication", "Problem Solving"],
+  },
+  {
+    company: "Universiti Malaysia Pahang Al-Sultan Abdullah",
+    role: "International Exchange Student",
+    period: "2024 — 2025",
+    type: "Malaysia",
+    summary: "Mengikuti program pertukaran mahasiswa internasional untuk memperluas kompetensi teknologi dan pengalaman akademik global.",
+    points: [
+      "Mendalami Web Development, Cyber Security, dan IT Project Management.",
+      "Mengembangkan kemampuan komunikasi dan adaptasi dalam lingkungan akademik multikultural.",
+      "Memperluas wawasan teknologi serta relasi dengan mahasiswa dan akademisi internasional.",
+    ],
+    stack: ["Web Development", "Cyber Security", "IT Project Management", "Cross-cultural Communication"],
   },
 ]
 

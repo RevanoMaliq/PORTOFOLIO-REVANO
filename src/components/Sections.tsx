@@ -30,7 +30,7 @@ export function Marquee() {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
-      <SectionHeading index="01" label="Tentang" title={<>Desain yang masuk akal, <span className="text-muted">kode yang tahan lama.</span></>} />
+      <SectionHeading index="01" label="Tentang" title={<>Building digital solutions, <span className="text-muted">that make a difference.</span></>} />
 
       <div className="grid auto-rows-[minmax(180px,auto)] gap-4 md:grid-cols-6">
         <Reveal className="md:col-span-4 md:row-span-2">
@@ -94,8 +94,8 @@ export function Experience() {
   return (
     <section id="experience" className="border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
-        <SectionHeading index="02" label="Pengalaman" title="Jejak perjalanan.">
-          Tempat saya belajar, gagal, memperbaiki, lalu mengirim produk ke tangan pengguna.
+        <SectionHeading index="02" label="Pengalaman" title="My journey so far.">
+          Perjalanan membangun kompetensi, menghadapi tantangan nyata, dan menciptakan solusi melalui teknologi, inovasi, serta kolaborasi.
         </SectionHeading>
 
         <ul className="border-t border-line">

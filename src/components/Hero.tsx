@@ -65,7 +65,7 @@ function ProfileCard() {
         <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-surface-2">
           {profile.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={profile.photo} alt={profile.name} className="size-full object-cover grayscale transition duration-700 group-hover:grayscale-0" />
+            <img src={profile.photo} alt={profile.name} className="size-full object-cover" />
           ) : (
             <div className="bg-grid relative grid size-full place-items-center">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--accent),transparent_55%)] opacity-25" />
