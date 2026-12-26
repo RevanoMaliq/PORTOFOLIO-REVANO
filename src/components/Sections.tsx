@@ -58,7 +58,7 @@ export function About() {
           <div className="relative h-full overflow-hidden rounded-3xl border border-line bg-accent p-7 text-accent-ink">
             <p className="eyebrow !text-current opacity-70">Lokasi</p>
             <p className="mt-3 font-display text-3xl font-semibold">{profile.location}</p>
-            <p className="mt-1 opacity-80">Bisa kerja remote, lintas zona waktu.</p>
+            <p className="mt-1 opacity-80">Terbuka untuk peluang karier, proyek freelance, dan kolaborasi profesional, baik secara remote maupun on-site.</p>
             <svg className="absolute -bottom-10 -right-10 size-44 opacity-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
               <circle cx="12" cy="12" r="10" />
               <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
@@ -160,8 +160,8 @@ export function Stack() {
   return (
     <section id="stack" className="border-t border-line bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
-        <SectionHeading index="03" label="Stack" title={<>Alat yang saya <span className="text-accent">kuasai</span>.</>}>
-          Saya memilih alat berdasarkan masalahnya, bukan tren. Ini yang paling sering saya pakai.
+        <SectionHeading index="03" label="Stack" title={<>Teknologi di balik<span className="text-accent"> solusi saya.</span></>}>
+          Kombinasi teknologi, framework, dan infrastruktur yang saya gunakan untuk membangun solusi digital yang efisien, andal, dan berkelanjutan.
         </SectionHeading>
 
         <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">

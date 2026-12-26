@@ -31,8 +31,8 @@ export const profile = {
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/revanomaliq", icon: "github" },
-  { label: "LinkedIn", href: "https://linkedin.com/", icon: "linkedin" },
-  { label: "Instagram", href: "https://instagram.com/", icon: "instagram" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/revano-maliq", icon: "linkedin" },
+  { label: "Instagram", href: "https://instagram.com/revanomaliq", icon: "instagram" },
   { label: "X", href: "https://x.com/", icon: "x" },
 ] as const
 
@@ -166,18 +166,16 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {
-    title: "Kasirku",
+    {
+    title: "Smile IT Center",
     year: "2026",
     category: "Web App",
-    summary: "Aplikasi kasir & stok untuk UMKM dengan laporan real-time.",
-    description:
-      "Point of sale berbasis web dengan manajemen stok, multi-cabang, dan laporan penjualan harian. Dibangun mobile-first agar bisa dipakai di tablet kasir.",
-    role: "Full-stack · Desain UI",
-    stack: ["Next.js", "PostgreSQL", "Prisma", "Tailwind CSS"],
+    summary: "Web internal untuk merapikan urusan IT kantor.",
+    description: "Platform manajemen IT terintegrasi yang dikembangkan untuk Smile Island Digital Printing guna memusatkan pengelolaan inventaris perangkat, dokumentasi jaringan, ticketing, maintenance, dan pelaporan aktivitas IT. Sistem ini dirancang untuk menyederhanakan pekerjaan operasional, meningkatkan efisiensi, serta mendukung pengelolaan infrastruktur IT di empat lokasi perusahaan.",
+    role: "Full-stack",
+    stack: ["Laravel", "MySQL", "PHP", "Tailwind CSS", "JavaScript"],
+    image: "/image/smile-it-center.PNG",
     hue: 18,
-    live: "#",
-    repo: "#",
     featured: true,
   },
   {

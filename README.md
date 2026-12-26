@@ -10,7 +10,7 @@ Diekspor sebagai situs statis, jadi bisa di-host gratis di Vercel, Netlify, GitH
 - Command palette **⌘K / Ctrl+K** untuk navigasi cepat, ganti tema, salin email
 - Bento "Tentang", accordion "Pengalaman", stack per kategori dengan ikon asli
 - Proyek dengan filter kategori, layout animasi, dan modal detail (cover otomatis bila belum ada gambar)
-- Form kontak (mailto otomatis, atau kirim ke Formspree/Web3Forms via env)
+- Form kontak (langsung terkirim ke email lewat Web3Forms)
 - SEO: metadata, Open Graph, sitemap.xml, robots.txt · Aksesibel & menghormati `prefers-reduced-motion`
 
 ## Mulai
@@ -27,12 +27,9 @@ npm run build    # hasil statis di folder out/
 - Gambar proyek: taruh di `public/images/` lalu isi `image` pada proyek
 - Warna aksen: ubah `--accent` di `src/app/globals.css`
 
-## Form kontak (opsional)
-Buat file `.env.local`:
-```
-NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
-```
-Tanpa itu, tombol kirim akan membuka aplikasi email pengunjung.
+## Form kontak
+Isi `formAccessKey` di `src/data/form.ts` dengan access key dari https://web3forms.com, lalu build ulang.
+Pesan akan langsung masuk ke email yang didaftarkan. Tanpa key, tombol kirim membuka aplikasi email pengunjung.
 
 ## Deploy
 - **Vercel**: import repo, klik Deploy (tanpa konfigurasi).

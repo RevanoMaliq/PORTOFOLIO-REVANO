@@ -44,7 +44,7 @@ function Card({ p, i, onOpen, featured }: { p: Project; i: number; onOpen: () =>
   return (
     <motion.article layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className={featured ? "md:col-span-2" : ""}>
       <button onClick={onOpen} className="group block w-full cursor-pointer text-left">
-        <div className={`relative overflow-hidden rounded-3xl border border-line bg-surface-2 ${featured ? "aspect-[16/10] md:aspect-[21/9]" : "aspect-[16/11]"}`}>
+        <div className={`relative overflow-hidden rounded-3xl border border-line bg-surface-2 ${featured ? "aspect-[16/10] md:aspect-[16/9]" : "aspect-[16/11]"}`}>
           <Cover p={p} big={featured} />
           <div className="absolute right-4 top-4 grid size-11 translate-y-2 place-items-center rounded-full bg-bg text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
             <Arrow />

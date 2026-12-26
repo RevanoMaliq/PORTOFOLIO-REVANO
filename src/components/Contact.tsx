@@ -1,43 +1,54 @@
 "use client"
 
 import { useState } from "react"
+import { formAccessKey } from "@/data/form"
 import { profile, socials } from "@/data/portfolio"
 import { TechIcon } from "./Icon"
 import { Arrow, Magnetic, Reveal } from "./ui"
 
 /**
- * Form kontak.
- * - Jika NEXT_PUBLIC_FORM_ENDPOINT diisi (mis. Formspree / Web3Forms / Getform), pesan dikirim ke sana.
- * - Jika tidak, form membuka aplikasi email pengunjung (mailto) dengan isi yang sudah terisi.
+ * Form kontak. Pesan dikirim lewat Web3Forms ke email pemilik access key di src/data/form.ts.
+ * Selama key masih kosong, form membuka aplikasi email pengunjung (mailto).
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT
+const ENDPOINT = "https://api.web3forms.com/submit"
+const TIMEOUT_MS = 20_000
 
 const topics = ["Website", "Aplikasi Web", "UI/UX", "Konsultasi", "Lainnya"]
 
 export function Contact() {
   const [topic, setTopic] = useState(topics[0])
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
+  const [mailto, setMailto] = useState(`mailto:${profile.email}`)
   const [copied, setCopied] = useState(false)
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
-    data.topic = topic
+    const subject = `[${topic}] Pesan dari ${data.name}`
+    const body = `Halo ${profile.shortName},\n\n${data.message}\n\n— ${data.name} (${data.email})`
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 
-    if (!ENDPOINT) {
-      const body = `Halo ${profile.shortName},\n\n${data.message}\n\n— ${data.name} (${data.email})`
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`[${topic}] Pesan dari ${data.name}`)}&body=${encodeURIComponent(body)}`
+    if (!formAccessKey) {
+      window.location.href = mailtoUrl
       return
     }
 
+    setMailto(mailtoUrl)
     setStatus("sending")
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
-      if (!res.ok) throw new Error()
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, topic, subject, from_name: data.name, replyto: data.email, access_key: formAccessKey }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
+      const result = await res.json()
+      if (!res.ok || !result.success) throw new Error(result.message)
       setStatus("sent")
       form.reset()
     } catch {
+      // Isi form sengaja tidak dihapus supaya pengunjung bisa mencoba lagi.
       setStatus("error")
     }
   }
@@ -54,7 +65,7 @@ export function Contact() {
     <section id="contact" className="relative overflow-hidden border-t border-line">
       <div className="pointer-events-none absolute -bottom-60 -left-40 size-[600px] rounded-full bg-accent/15 blur-[160px]" />
       <div className="relative mx-auto grid max-w-6xl gap-16 px-5 py-24 md:px-8 md:py-36 lg:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <Reveal>
             <div className="eyebrow mb-5 flex items-center gap-3">
               <span className="text-accent">05</span>
@@ -70,8 +81,8 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">
-            <button onClick={copy} className="group flex cursor-pointer items-center gap-4 text-left">
-              <span className="font-display text-xl font-medium underline decoration-line decoration-2 underline-offset-8 transition group-hover:decoration-accent md:text-3xl">{profile.email}</span>
+            <button onClick={copy} className="group flex max-w-full cursor-pointer flex-wrap items-center gap-4 text-left">
+              <span className="min-w-0 break-words font-display text-xl font-medium underline decoration-line decoration-2 underline-offset-8 transition group-hover:decoration-accent md:text-3xl">{profile.email}</span>
               <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted transition group-hover:border-ink group-hover:text-ink">{copied ? "Tersalin ✓" : "Salin"}</span>
             </button>
           </Reveal>
@@ -86,7 +97,7 @@ export function Contact() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="min-w-0">
           <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6 md:p-10">
             <p className="eyebrow mb-4">Saya tertarik dengan</p>
             <div className="mb-6 flex flex-wrap gap-2">
@@ -96,17 +107,24 @@ export function Contact() {
                 </button>
               ))}
             </div>
+            {/* Jebakan bot: tidak terlihat oleh pengunjung, pesan yang mencentangnya ditolak Web3Forms */}
+            <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden className="hidden" />
             <label className="sr-only" htmlFor="name">Nama</label>
-            <input id="name" name="name" required placeholder="Nama kamu" className={input} />
+            <input id="name" name="name" autoComplete="name" required placeholder="Nama kamu" className={input} />
             <label className="sr-only" htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" required placeholder="Email" className={input} />
+            <input id="email" name="email" type="email" autoComplete="email" required placeholder="Email" className={input} />
             <label className="sr-only" htmlFor="message">Pesan</label>
             <textarea id="message" name="message" required rows={4} placeholder="Ceritakan proyekmu…" className={`${input} resize-none`} />
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
               <p className="text-sm text-muted" aria-live="polite">
                 {status === "sent" && "Terkirim! Terima kasih 🙌"}
-                {status === "error" && "Gagal mengirim. Coba kirim email langsung."}
+                {status === "error" && (
+                  <>
+                    Gagal mengirim. Coba lagi atau{" "}
+                    <a href={mailto} className="text-ink underline underline-offset-4 hover:text-accent">kirim lewat email</a>.
+                  </>
+                )}
               </p>
               <Magnetic>
                 <button disabled={status === "sending"} className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-ink py-3.5 pl-6 pr-3.5 font-medium text-bg transition-colors hover:bg-accent hover:text-accent-ink disabled:opacity-60">

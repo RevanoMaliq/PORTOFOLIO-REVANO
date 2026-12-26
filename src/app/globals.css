@@ -60,6 +60,18 @@ body {
   color: var(--accent-ink);
 }
 
+/* Saran otomatis browser: tetap pakai warna tema, bukan kotak putih/biru bawaan */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: inset 0 0 0 1000px var(--surface);
+  background-clip: padding-box;
+  transition: none;
+}
+
 /* Grid latar belakang */
 .bg-grid {
   background-image:
