@@ -89,12 +89,22 @@ export function Contact() {
             </button>
           </Reveal>
 
-          {whatsappNumber && (
-            <Reveal delay={0.1} className="mt-8">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full border border-line bg-surface px-6 py-3.5 font-medium transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0b0b0a]">
-                <TechIcon name="whatsapp" className="size-5" />
-                Chat via WhatsApp
-              </a>
+          {(whatsappNumber || profile.cv) && (
+            <Reveal delay={0.1} className="mt-8 flex flex-wrap gap-3">
+              {whatsappNumber && (
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full border border-line bg-surface px-6 py-3.5 font-medium transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0b0b0a]">
+                  <TechIcon name="whatsapp" className="size-5" />
+                  Chat via WhatsApp
+                </a>
+              )}
+              {profile.cv && (
+                <a href={profile.cv} download className="inline-flex items-center gap-3 rounded-full border border-line bg-surface px-6 py-3.5 font-medium transition hover:border-ink hover:bg-ink hover:text-bg">
+                  <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+                  </svg>
+                  Unduh CV
+                </a>
+              )}
             </Reveal>
           )}
 

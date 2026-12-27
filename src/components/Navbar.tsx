@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react"
 import { useEffect, useState } from "react"
 import { profile } from "@/data/portfolio"
+import RevanoMark from "./RevanoMark"
 
 export const navLinks = [
   { id: "about", label: "Tentang" },
@@ -108,9 +109,7 @@ export default function Navbar({ onOpenPalette }: { onOpenPalette: () => void })
           }`}
         >
           <a href="#top" className="group flex items-center gap-2.5" aria-label="Kembali ke atas">
-            <span className="grid size-9 place-items-center rounded-xl bg-ink font-display text-sm font-bold text-bg transition-transform group-hover:-rotate-6">
-              {profile.initials}
-            </span>
+            <RevanoMark />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="font-display text-sm font-semibold">{profile.name}</span>
               <LocalClock />

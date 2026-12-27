@@ -173,15 +173,9 @@ export default function Hero() {
                 </span>
               </a>
             </Magnetic>
-            {profile.cv ? (
-              <a href={profile.cv} download className="rounded-full border border-line px-6 py-3.5 font-medium transition hover:border-ink">
-                Unduh CV
-              </a>
-            ) : (
-              <a href="#contact" className="rounded-full border border-line px-6 py-3.5 font-medium transition hover:border-ink">
-                Ajak ngobrol
-              </a>
-            )}
+            <a href="#contact" className="rounded-full border border-line px-6 py-3.5 font-medium transition hover:border-ink">
+              Ajak ngobrol
+            </a>
           </motion.div>
 
           <motion.dl initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }} className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-line border-t border-line pt-6">

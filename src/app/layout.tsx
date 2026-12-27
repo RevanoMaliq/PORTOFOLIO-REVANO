@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", locale: "id_ID", url: "/", title, description, siteName: profile.name },
   twitter: { card: "summary_large_image", title, description },
   alternates: { canonical: "/" },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.svg?v=2" },
 }
 
 export const viewport: Viewport = {

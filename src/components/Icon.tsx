@@ -1,4 +1,5 @@
 import {
+  siAlpinedotjs,
   siDocker,
   siExpress,
   siFigma,
@@ -37,6 +38,7 @@ const map: Record<string, SI | undefined> = {
   TypeScript: siTypescript,
   JavaScript: siJavascript,
   "Tailwind CSS": siTailwindcss,
+  "Alpine.js": siAlpinedotjs,
   "Framer Motion": siFramer,
   "Node.js": siNodedotjs,
   Express: siExpress,
