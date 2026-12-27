@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { formAccessKey } from "@/data/form"
+import { formAccessKey, whatsappNumber } from "@/data/form"
 import { profile, socials } from "@/data/portfolio"
 import { TechIcon } from "./Icon"
 import { Arrow, Magnetic, Reveal } from "./ui"
@@ -12,6 +12,8 @@ import { Arrow, Magnetic, Reveal } from "./ui"
  */
 const ENDPOINT = "https://api.web3forms.com/submit"
 const TIMEOUT_MS = 20_000
+
+const WHATSAPP_URL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Halo ${profile.shortName}, saya lihat portofoliomu dan ingin diskusi soal proyek.`)}`
 
 const topics = ["Website", "Aplikasi Web", "UI/UX", "Konsultasi", "Lainnya"]
 
@@ -86,6 +88,15 @@ export function Contact() {
               <span className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted transition group-hover:border-ink group-hover:text-ink">{copied ? "Tersalin ✓" : "Salin"}</span>
             </button>
           </Reveal>
+
+          {whatsappNumber && (
+            <Reveal delay={0.1} className="mt-8">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 rounded-full border border-line bg-surface px-6 py-3.5 font-medium transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#0b0b0a]">
+                <TechIcon name="whatsapp" className="size-5" />
+                Chat via WhatsApp
+              </a>
+            </Reveal>
+          )}
 
           <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-2">
             {socials.map((s) => (

@@ -24,6 +24,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVercel,
+  siWhatsapp,
   siX,
 } from "simple-icons"
 
@@ -58,6 +59,7 @@ const map: Record<string, SI | undefined> = {
   github: siGithub,
   instagram: siInstagram,
   x: siX,
+  whatsapp: siWhatsapp,
   linkedin: {
     title: "LinkedIn",
     hex: "0A66C2",
