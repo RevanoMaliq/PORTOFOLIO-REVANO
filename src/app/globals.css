@@ -100,15 +100,17 @@ textarea:-webkit-autofill {
   color: var(--muted);
 }
 
-/* Marquee */
+/* Marquee: ada 4 salinan isi, geser 25% = tepat satu salinan */
 @keyframes marquee {
-  to { transform: translateX(-50%); }
+  to { transform: translate3d(-25%, 0, 0); }
 }
 .animate-marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
 }
 .animate-marquee-reverse {
   animation: marquee 40s linear infinite reverse;
+  will-change: transform;
 }
 
 @keyframes pulse-dot {

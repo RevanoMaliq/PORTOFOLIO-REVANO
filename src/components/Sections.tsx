@@ -1,28 +1,57 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { experiences, now, profile, services, stack } from "@/data/portfolio"
 import { TechIcon } from "./Icon"
 import { Reveal, SectionHeading } from "./ui"
 
 /* ---------------- Marquee ---------------- */
+/**
+ * Baris berjalan tanpa sambungan: isi disalin 4x lalu digeser tepat satu salinan.
+ * Jarak antar item harus berupa padding di tiap item (bukan gap), supaya semua salinan sama lebar.
+ */
+function MarqueeTrack({ children, reverse = false }: { children: ReactNode; reverse?: boolean }) {
+  return (
+    <div className={`flex w-max ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
+      {[0, 1, 2, 3].map((n) => (
+        <div key={n} className="flex shrink-0 items-center">
+          {children}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Pita miring untuk running teks dan running logo. Kemiringannya diatur di satu tempat ini (-rotate-2),
+ * jadi keduanya selalu sama. Padding 2vw memberi ruang supaya ujung pita tidak terpotong di layar lebar.
+ */
+function MarqueeBand({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <div className="overflow-hidden py-[calc(2vw+0.5rem)]" aria-hidden>
+      <div className={`-mx-6 -rotate-2 border-y border-line ${className}`}>
+        <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent_1rem,black_10%,black_90%,transparent_calc(100%-1rem))]">{children}</div>
+      </div>
+    </div>
+  )
+}
+
 export function Marquee() {
   const items = profile.roles.concat(["Clean Code", "Pixel Perfect", "Scalable Systems"])
-  const row = [...items, ...items]
   return (
-    <div className="overflow-hidden py-6"><div className="relative -mx-4 -rotate-1 overflow-hidden border-y border-line bg-ink py-5 text-bg" aria-hidden>
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-2xl font-medium tracking-tight md:text-4xl">
-        {[...row, ...row].map((t, i) => (
-          <span key={i} className="flex items-center gap-10">
+    <MarqueeBand className="whitespace-nowrap bg-ink py-5 font-display text-2xl font-medium tracking-tight text-bg md:text-4xl">
+      <MarqueeTrack>
+        {items.map((t) => (
+          <span key={t} className="flex shrink-0 items-center gap-10 pr-10">
             {t}
-            <svg className="size-5 text-accent" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
             </svg>
           </span>
         ))}
-      </div>
-    </div></div>
+      </MarqueeTrack>
+    </MarqueeBand>
   )
 }
 
@@ -158,7 +187,7 @@ export function Experience() {
 export function Stack() {
   const all = stack.flatMap((g) => g.items)
   return (
-    <section id="stack" className="border-t border-line bg-surface">
+    <section id="stack" className="border-t border-line bg-surface pb-10 md:pb-14">
       <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">
         <SectionHeading index="03" label="Stack" title={<>Teknologi di balik<span className="text-accent"> solusi saya.</span></>}>
           Kombinasi teknologi, framework, dan infrastruktur yang saya gunakan untuk membangun solusi digital yang efisien, andal, dan berkelanjutan.
@@ -189,13 +218,15 @@ export function Stack() {
       </div>
 
       {/* Baris ikon berjalan */}
-      <div className="overflow-hidden border-t border-line py-8 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]" aria-hidden>
-        <div className="flex w-max animate-marquee-reverse gap-12 text-muted">
-          {[...all, ...all].map((t, i) => (
-            <TechIcon key={i} name={t} className="size-8 opacity-60" />
+      <MarqueeBand className="bg-bg py-8">
+        <MarqueeTrack reverse>
+          {all.map((t) => (
+            <span key={t} className="shrink-0 pr-12 text-muted">
+              <TechIcon name={t} className="size-8 opacity-60" />
+            </span>
           ))}
-        </div>
-      </div>
+        </MarqueeTrack>
+      </MarqueeBand>
     </section>
   )
 }
