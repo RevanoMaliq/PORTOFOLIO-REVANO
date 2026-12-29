@@ -227,4 +227,17 @@ export const projects: Project[] = [
     image: "/image/apex-garage.jpg",
     hue: 12,
   },
+  {
+    title: "Roti In Tjwan Bo",
+    year: "2026",
+    category: "Website",
+    summary: "Prototipe website pemesanan untuk toko roti legendaris Surabaya.",
+    description:
+      "Prototipe independen, bukan situs resmi Roti In Tjwan Bo. Pembeli mencari di antara 135 roti dan kue, menyusun snack box sesuai anggaran, lalu memilih toko dan jam ambil tanpa membuat akun. Petugas toko punya panel untuk pesanan, lembar produksi, stok, harga, dan laporan. Pesanan di situs ini hanya contoh dan tidak sampai ke toko.",
+    role: "Full-stack",
+    stack: ["Laravel", "SQLite", "PHP", "JavaScript"],
+    image: "/image/roti-in.jpg",
+    hue: 350,
+    live: "https://rotiin.my.id",
+  },
 ]
