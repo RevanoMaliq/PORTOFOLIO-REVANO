@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimatePresence, motion } from "motion/react"
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react"
 import { projects, socials, type Project } from "@/data/portfolio"
 import { TechIcon } from "./Icon"
 import { Arrow, Reveal, SectionHeading } from "./ui"
@@ -122,7 +122,30 @@ function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
   const track = useRef<HTMLDivElement>(null)
   const [slide, setSlide] = useState(0)
   const slides: Project[] = p.dashboard ? [p, { ...p, image: p.dashboard, title: "Dashboard admin" }] : [p]
-  const go = useCallback((i: number) => track.current?.scrollTo({ left: i * track.current.clientWidth }), [])
+  const [zoom, setZoom] = useState(false)
+  const go = useCallback((i: number) => {
+    setZoom(false)
+    track.current?.scrollTo({ left: i * track.current.clientWidth })
+  }, [])
+
+  // Titik zoom dalam persen, dan posisi jari terakhir
+  const at = useRef({ x: 50, y: 50, px: 0, py: 0 })
+  const aim = (el: HTMLElement, x: number, y: number) => {
+    at.current.x = Math.min(100, Math.max(0, x))
+    at.current.y = Math.min(100, Math.max(0, y))
+    el.style.setProperty("--zoom-at", `${at.current.x}% ${at.current.y}%`)
+  }
+  const pan = (e: PointerEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    const { x, y, px, py } = at.current
+    at.current.px = e.clientX
+    at.current.py = e.clientY
+    if (!zoom || e.type === "pointerdown") return
+    // Mouse: gambar mengikuti kursor. Jari: gambar ikut terseret (skala 2, jadi 1:1 dengan gerakan jari).
+    if (e.pointerType === "mouse") aim(el, ((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100)
+    else aim(el, x - ((e.clientX - px) / r.width) * 100, y - ((e.clientY - py) / r.height) * 100)
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -160,14 +183,28 @@ function Modal({ p, onClose }: { p: Project; onClose: () => void }) {
           </button>
         </div>
         <div className="group relative aspect-[16/8] overflow-hidden">
-          <div ref={track} onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className="flex h-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden">
+          <div ref={track} onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))} className={`flex h-full snap-x snap-mandatory overflow-y-hidden overscroll-x-contain scroll-smooth [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden ${zoom ? "overflow-x-hidden" : "overflow-x-auto"}`}>
             {slides.map((s) => (
-              <a key={s.title} href={s.image} target="_blank" aria-label={`Buka gambar penuh: ${s.title}`} className="relative w-full shrink-0 cursor-zoom-in snap-center overflow-hidden">
-                <Cover p={s} big />
-              </a>
+              <button
+                key={s.title}
+                aria-label={`${zoom ? "Perkecil" : "Perbesar"} gambar: ${s.title}`}
+                onPointerDown={pan}
+                onPointerMove={pan}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect()
+                  // detail 0: ditekan lewat keyboard, jadi zoom ke tengah
+                  if (!zoom) aim(e.currentTarget, e.detail ? ((e.clientX - r.left) / r.width) * 100 : 50, e.detail ? ((e.clientY - r.top) / r.height) * 100 : 50)
+                  setZoom(!zoom)
+                }}
+                className={`relative w-full shrink-0 snap-center overflow-hidden ${zoom ? "cursor-zoom-out touch-none" : "cursor-zoom-in"}`}
+              >
+                <div className={`absolute inset-0 origin-(--zoom-at) transition-transform duration-300 motion-reduce:transition-none ${zoom ? "scale-200" : ""}`}>
+                  <Cover p={s} big />
+                </div>
+              </button>
             ))}
           </div>
-          {p.dashboard && (
+          {p.dashboard && !zoom && (
             <button onClick={() => go(1 - slide)} aria-label={slide ? "Slide sebelumnya" : "Slide berikutnya"} className={`absolute top-1/2 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-bg/90 text-ink backdrop-blur md:size-10 ${slide ? "left-0.5 md:left-4" : "right-0.5 md:right-4"}`}>
               <MacIcon d={slide ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
             </button>
