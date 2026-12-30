@@ -9,7 +9,7 @@ Diekspor sebagai situs statis, jadi bisa di-host gratis di Vercel, Netlify, GitH
 - Navbar mengambang dengan jam lokal (WIB), indikator section aktif, progress bar scroll
 - Command palette **⌘K / Ctrl+K** untuk navigasi cepat, ganti tema, salin email
 - Bento "Tentang", accordion "Pengalaman", stack per kategori dengan ikon asli
-- Proyek dengan filter kategori, layout animasi, dan modal detail (cover otomatis bila belum ada gambar)
+- Proyek dengan filter kategori, layout animasi, dan modal detail berisi slide halaman pelanggan dan dashboard admin (cover otomatis bila belum ada gambar)
 - Form kontak (langsung terkirim ke email lewat Web3Forms)
 - SEO: metadata, Open Graph, sitemap.xml, robots.txt · Aksesibel & menghormati `prefers-reduced-motion`
 
@@ -24,7 +24,8 @@ npm run build    # hasil statis di folder out/
 **Semua konten ada di `src/data/portfolio.ts`** — nama, bio, sosial media, pengalaman, stack, dan proyek.
 - Foto: taruh di `public/images/profile.jpg` lalu isi `profile.photo = "/images/profile.jpg"`
 - CV: taruh PDF di `public/` lalu isi `profile.cv`
-- Gambar proyek: taruh di `public/images/` lalu isi `image` pada proyek
+- Gambar proyek: taruh screenshot polos di `public/image/` lalu isi `image` pada proyek. Bingkai macOS digambar otomatis
+- Slide dashboard admin: isi `dashboard` dengan screenshot kedua. Kosongkan bila proyek tidak punya dashboard terpisah
 - Warna aksen: ubah `--accent` di `src/app/globals.css`
 
 ## Form kontak

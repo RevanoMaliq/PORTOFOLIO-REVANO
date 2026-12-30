@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" fill="none">
+  <defs>
+    <linearGradient id="a"><stop stop-color="#c8d8fd"/><stop offset=".34" stop-color="#c2b7f6"/><stop offset=".45" stop-color="#d3b4f0"/><stop offset=".58" stop-color="#8f9bf8"/></linearGradient>
+    <radialGradient id="a2" cx="0" cy="250" r="260" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd0dc"/><stop offset="1" stop-color="#ffd0dc" stop-opacity="0"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="250" x2="1200" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#f0c6dc"/><stop offset=".2" stop-color="#b9b7f7"/><stop offset=".6" stop-color="#6086f6"/><stop offset="1" stop-color="#71a5fc"/></linearGradient>
+    <linearGradient id="c"><stop stop-color="#74a2fc"/><stop offset=".5" stop-color="#8399f8"/><stop offset=".9" stop-color="#aba5f6"/><stop offset="1" stop-color="#8ba4fb"/></linearGradient>
+    <radialGradient id="c2" cx="1290" cy="0" r="340" gradientUnits="userSpaceOnUse"><stop stop-color="#f3bedd"/><stop offset="1" stop-color="#f3bedd" stop-opacity="0"/></radialGradient>
+    <linearGradient id="d" x1="0" y1="560" x2="1672" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#8ab4fd"/><stop offset=".5" stop-color="#959ffb"/><stop offset="1" stop-color="#d2c2fb"/></linearGradient>
+    <linearGradient id="e"><stop stop-color="#b5a8f9"/><stop offset=".3" stop-color="#8f9df8"/><stop offset=".75" stop-color="#b4a6f6"/><stop offset=".92" stop-color="#eec3e4"/><stop offset="1" stop-color="#fdd9d3"/></linearGradient>
+    <linearGradient id="f" x1="340" x2="1280" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#86abfb"/><stop offset="1" stop-color="#6b8ff4"/></linearGradient>
+    <linearGradient id="g" x1="650" x2="1672" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#4a72e4"/><stop offset=".22" stop-color="#6a7fe9"/><stop offset=".45" stop-color="#f6c8da"/><stop offset="1" stop-color="#ffdcd0"/></linearGradient>
+    <linearGradient id="h" x1="1040" x2="1672" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#d6bcea"/><stop offset=".4" stop-color="#b3b2f5"/><stop offset="1" stop-color="#8fb4fe"/></linearGradient>
+  </defs>
+  <path fill="url(#a)" d="M0 0h1672v941H0z"/>
+  <path fill="url(#a2)" d="M0 0h300v520H0z"/>
+  <g stroke-width="2">
+    <path fill="url(#b)" stroke="#ffeede" stroke-opacity=".8" d="M-5 235C260 345 660 330 935-5H1677V946H-5z"/>
+    <path fill="url(#c)" stroke="#ffe3e6" stroke-opacity=".7" d="M-5 432C420 290 880 440 1285-5H1677V946H-5z"/>
+    <path fill="url(#c2)" d="M-5 432C420 290 880 440 1285-5H1677V946H-5z"/>
+    <path fill="url(#d)" stroke="#fff" stroke-opacity=".5" d="M-5 645C240 360 700 600 1080 540 1380 490 1560 290 1677 163V946H-5z"/>
+    <path fill="url(#e)" stroke="#fff" stroke-opacity=".6" d="M-5 785C360 680 820 880 1190 770 1440 695 1580 530 1677 423V946H-5z"/>
+    <path fill="url(#f)" stroke="#fff" stroke-opacity=".35" d="M335 946C560 790 980 880 1280 760 1460 690 1580 640 1677 560V946z"/>
+    <path fill="url(#g)" stroke="#fff" stroke-opacity=".3" d="M645 946C860 890 1000 868 1280 760 1460 690 1580 640 1677 560V946z"/>
+    <path fill="url(#h)" stroke="#ffeede" stroke-opacity=".9" d="M1030 946C1240 870 1400 730 1677 638V946z"/>
+  </g>
+</svg>
