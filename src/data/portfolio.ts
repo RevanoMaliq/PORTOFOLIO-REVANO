@@ -240,4 +240,16 @@ export const projects: Project[] = [
     hue: 350,
     live: "https://rotiin.my.id",
   },
+  {
+    title: "HOHO Coffee",
+    year: "2026",
+    category: "Website",
+    summary: "Prototipe web pemesanan untuk kedai kopi dengan tiga gerai di Surabaya.",
+    description:
+      "Prototipe independen, bukan situs resmi HOHO Coffee. Pembeli meracik minuman, lalu memilih ambil di gerai, diantar, atau minum di meja lewat kode QR, tanpa mendaftar. Ada juga pesan bareng dengan tagihan terbagi per orang dan kartu setia. Gerai punya papan barista, kasir, pengaturan menu, dan laporan penjualan. Pesanan dan pembayarannya hanya simulasi.",
+    role: "Full-stack",
+    stack: ["Laravel", "React", "TypeScript", "SQLite", "PHP"],
+    image: "/image/hoho-coffee.jpg",
+    hue: 110,
+  },
 ]
