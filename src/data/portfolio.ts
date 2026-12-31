@@ -277,6 +277,40 @@ export const projects: Project[] = [
     live: "https://hoho.revanomaliq.my.id",
   },
   {
+    title: "Bu Rudy",
+    year: "2026",
+    category: "Website",
+    summary: "Demo konsep web pemesanan untuk depot dan oleh-oleh khas Surabaya.",
+    description:
+      "Satu website untuk memesan makanan depot, oleh-oleh, nasi kotak, dan reservasi tempat. Pesanan yang sudah dibayar langsung masuk ke cabang yang mengerjakannya, dan hasilnya terkumpul di satu laporan. Ini demo konsep independen, bukan situs resmi Bu Rudy. Harga, pesanan, dan pembayarannya hanya contoh.",
+    details: [
+      {
+        title: "Untuk pelanggan",
+        items: [
+          "Memesan makanan dan oleh-oleh tanpa membuat akun, dengan total harga terlihat sebelum membayar.",
+          "Memilih cabang, waktu, dan cara menerima pesanan, lalu memantau statusnya.",
+          "Meminta penawaran nasi kotak untuk acara, dan mengubah pembagian alamatnya tanpa mengisi ulang.",
+          "Mengajukan reservasi rombongan atau harga khusus reseller.",
+        ],
+      },
+      {
+        title: "Untuk tim dan pemilik",
+        items: [
+          "Pesanan dari website, WhatsApp, dan telepon diurus di satu daftar.",
+          "Dapur melihat jumlah porsi dan urutan memasak, sedangkan gudang memeriksa barang sebelum dikirim.",
+          "Harga, stok, dan menu yang habis diatur untuk tiap cabang.",
+          "Pemilik membaca penjualan per cabang, layanan, dan produk, lalu mengunduh datanya.",
+        ],
+      },
+    ],
+    role: "Full-stack",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS"],
+    image: "/image/bu-rudy.jpg",
+    dashboard: "/image/bu-rudy-dashboard.jpg",
+    hue: 358,
+    live: "https://burudy.revanomaliq.my.id",
+  },
+  {
     title: "Smile Island Digital Printing",
     year: "2026",
     category: "Web App",
